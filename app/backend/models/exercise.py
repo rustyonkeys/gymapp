@@ -1,14 +1,4 @@
-# id (PK)	UUID
-# name	VARCHAR(150)
-# equipment	VARCHAR(50)
-# movement_type	VARCHAR(30)
-# tracking_type	VARCHAR(30)
-# instructions	TEXT
-# created_by_user_id (FK → users)	UUID, nullable
-# is_public	BOOLEAN
-# created_at	TIMESTAMP
-
-from sqlalchemy import Boolean, Column, Integer, String, Text, ForeignKey, VARCHAR, TIMESTAMP, Enum as SAEnum
+from sqlalchemy import Boolean, func, Column, Integer, String, Text, ForeignKey, VARCHAR, TIMESTAMP, Enum as SAEnum
 # from sqlalchemy.orm import relationship
 from app.backend.config.config import Base
 import enum
@@ -28,5 +18,6 @@ class Exercise(Base):
     instructions = Column(Text, nullable=True)
     created_by_user_id = Column(ForeignKey("users_table.id"), nullable=True)
     created_by_type = Column( SAEnum(CreatorType, name="creator_type"), nullable=False, default=CreatorType.USER)
+    is_public = Column(Boolean, default=False, nullable=False)
     created_at = Column(TIMESTAMP, server_default=func.now(), nullable=False)
     updated_at = Column(TIMESTAMP, server_default=func.now(), onupdate=func.now(), nullable=False)

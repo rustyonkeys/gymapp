@@ -1,6 +1,7 @@
 fastapi
+alembic
 uvicorn
 SQLAlchemy
 pydantic
 psycopg2-binary
-dotenv
+python-dotenv
